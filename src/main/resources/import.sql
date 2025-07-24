@@ -1,0 +1,10 @@
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('ORACLE', 'banco de dados', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('PostgreSQL Avancado', 'banco de dados', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Java para Web', 'backend', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Spring Boot com API REST', 'backend', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Angular Essencial', 'frontend', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('React do Zero ao Profissional', 'frontend', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Estrutura de Dados em Java', 'algoritmos', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Design de Interfaces com Figma', 'ux/ui', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('DevOps com Docker e Kubernetes', 'infraestrutura', 'ACTIVE', '2025-06-26', '2025-06-26');
+INSERT INTO tb_curso (name, category, active, created_at, updated_at) VALUES ('Python para Ciencia de Dados', 'data science', 'ACTIVE', '2025-06-26', '2025-06-26');
