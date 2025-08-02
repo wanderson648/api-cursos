@@ -1,5 +1,6 @@
 package br.com.wo.api_cursos.service;
 
+import br.com.wo.api_cursos.exceptions.CourseNotFoundException;
 import br.com.wo.api_cursos.model.Course;
 import br.com.wo.api_cursos.model.dto.CourseRequestDTO;
 import br.com.wo.api_cursos.model.dto.CourseResponseDTO;
@@ -61,6 +62,6 @@ public class CourseService {
 
     private Course verificaSeCursoExiste(Long id) {
         return courseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
+                .orElseThrow(() -> new CourseNotFoundException("Curso não encontrado"));
     }
 }
