@@ -2,6 +2,7 @@ package br.com.wo.api_cursos.model;
 
 import br.com.wo.api_cursos.model.dto.CourseRequestDTO;
 import br.com.wo.api_cursos.model.enums.Active;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,13 +17,18 @@ import java.util.Objects;
 @Entity
 @NoArgsConstructor
 @Table(name = "tb_curso")
+@Schema(description = "Representa um curso")
 public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "ID do curso")
     private Long id;
 
+    @Schema(description = "Nome do curso")
     private String name;
+
+    @Schema(description = "Categoria do curso")
     private String category;
 
     @Enumerated(EnumType.STRING)

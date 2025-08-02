@@ -4,17 +4,19 @@ import br.com.wo.api_cursos.model.Course;
 import br.com.wo.api_cursos.model.dto.CourseRequestDTO;
 import br.com.wo.api_cursos.model.dto.CourseResponseDTO;
 import br.com.wo.api_cursos.repository.CourseRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class CourseService {
 
     private final CourseRepository courseRepository;
+
+    public CourseService(CourseRepository courseRepository) {
+        this.courseRepository = courseRepository;
+    }
 
     @Transactional
     public CourseResponseDTO createCourse(CourseRequestDTO courseDTO) {
@@ -24,34 +26,41 @@ public class CourseService {
 
     @Transactional(readOnly = true)
     public List<Course> getAllCourses(String name, String category) {
-        if (name.isEmpty() || category.isEmpty()) {
+        boolean isNameEmpty = (name == null || name.isBlank());
+        boolean isCategoryEmpty = (category == null || category.isBlank());
+
+        if (isNameEmpty && isCategoryEmpty) {
             return courseRepository.findAll();
         }
-        return courseRepository.findByNameAndCategory(name, category);
+
+        return courseRepository.findByNameAndCategory(
+                isNameEmpty ? "" : name,
+                isCategoryEmpty ? "" : category
+        );
     }
 
     @Transactional
     public void editCourse(Long id, CourseRequestDTO requestDTO) {
-       Course course = courseRepository.findById(id)
-               .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
-
-       course.editCourse(requestDTO);
-       courseRepository.save(course);
+        var course = verificaSeCursoExiste(id);
+        course.editCourse(requestDTO);
+        courseRepository.save(course);
     }
 
     @Transactional
     public void removeCourse(Long id) {
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
+        var course = verificaSeCursoExiste(id);
         courseRepository.delete(course);
     }
 
     @Transactional
     public void activeCourse(Long id) {
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
-
+        var course = verificaSeCursoExiste(id);
         course.activeCourse();
         courseRepository.save(course);
+    }
+
+    private Course verificaSeCursoExiste(Long id) {
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
     }
 }
